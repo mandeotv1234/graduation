@@ -1,0 +1,6 @@
+{
+  "name": "Thiệp Mời Tốt Nghiệp · Huỳnh Mẫn",
+  "description": "Thiệp mời dự lễ tốt nghiệp tương tác của Tân Cử Nhân Huỳnh Mẫn (MSSV: 22120201) — Khoa Công nghệ thông tin, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM ngày 06/12/2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

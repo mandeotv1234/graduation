@@ -91,18 +91,18 @@ export default function App() {
       ) : (
         <div data-stage="invitation" className="festive-backdrop relative min-h-screen pb-14">
           {/* Minimal Floating Celebratory Strip */}
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 pt-6 pb-2 sm:px-6">
-            <p className="text-sm font-bold text-[#18181B]">
-              <span>Thiệp Mời Tốt Nghiệp</span>
-              <span className="mx-2 text-[#CBD5E1]" aria-hidden="true">·</span>
-              <span className="text-[#1D4ED8]">{GRADUATION_INFO.shortDate}</span>
+          <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 pt-6 pb-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+            <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold text-[#18181B]">
+              <span className="whitespace-nowrap">Thiệp Mời Tốt Nghiệp</span>
+              <span className="text-[#CBD5E1]" aria-hidden="true">·</span>
+              <span className="whitespace-nowrap text-[#C99A3B]">{GRADUATION_INFO.shortDate}</span>
             </p>
 
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setIsEnvelopeOpened(false)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#F3E2D0] bg-white/90 px-3.5 py-2 text-xs font-semibold text-[#52525B] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#F3E2D0] bg-white/90 px-3.5 py-2 text-xs font-semibold text-[#52525B] transition-all duration-200 hover:border-[#C99A3B] hover:text-[#B8860B] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap shrink-0"
               >
                 <MailOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Xem phong bì</span>
@@ -111,7 +111,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleTriggerFireworks}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F43F5E] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E11D48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F43F5E] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all duration-200 hover:bg-[#E11D48] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E] whitespace-nowrap shrink-0"
               >
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Bắn pháo hoa</span>
@@ -125,7 +125,7 @@ export default function App() {
               aria-label="Thiệp mời chính"
               className="mx-auto max-w-5xl px-5 pt-4 pb-6 sm:px-6 md:pt-6"
             >
-              <div className="overflow-hidden rounded-[2rem] border border-[#F3E2D0] bg-white/95 shadow-[0_24px_70px_-24px_rgba(29,78,216,0.2)] backdrop-blur-sm">
+              <div className="reveal-up overflow-hidden rounded-[2rem] border border-[#F3E2D0] bg-white/95 shadow-[0_24px_70px_-24px_rgba(29,78,216,0.2)] backdrop-blur-sm">
                 {/* Colorful joyful top ribbon */}
                 <div
                   aria-hidden="true"

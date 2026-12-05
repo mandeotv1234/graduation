@@ -56,6 +56,55 @@
   transform: translateY(-98px) scale(1.03);
 }
 
+/* Elegant entrance reveal (subtle, 200–600ms per 2026 motion guidance) */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-up {
+  animation: revealUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-up-1 {
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both 0.05s;
+}
+.reveal-up-2 {
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both 0.14s;
+}
+.reveal-up-3 {
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both 0.23s;
+}
+.reveal-up-4 {
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both 0.32s;
+}
+
+/* Soft hover lift for keepsake cards */
+.card-lift {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease;
+}
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 26px 50px -24px rgba(23, 37, 84, 0.3);
+}
+
+/* Refined gold accent underline for section flourishes */
+.gold-rule {
+  display: inline-block;
+  height: 2px;
+  width: 54px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #c99a3b, transparent);
+}
+
 @keyframes eqBar {
   0%,
   100% {
@@ -85,5 +134,15 @@
   .envelope-flap,
   .envelope-letter {
     transition-duration: 0.01ms !important;
+  }
+  .reveal-up,
+  .reveal-up-1,
+  .reveal-up-2,
+  .reveal-up-3,
+  .reveal-up-4 {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
   }
 }

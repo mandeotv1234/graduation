@@ -17,12 +17,13 @@ export function EventDetailsSection() {
         <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#18181B] sm:text-3xl">
           Thời gian & Địa điểm buổi lễ
         </h2>
+        <span className="gold-rule mt-4" aria-hidden="true" />
       </div>
 
       {/* Vibrant Tactile Invitation Details Grid */}
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Card 1: Time & Save-to-Calendar (col-span-7) */}
-        <article className="flex flex-col justify-between rounded-3xl bg-[#1D4ED8] p-7 text-white shadow-[0_20px_50px_-20px_rgba(29,78,216,0.45)] lg:col-span-7">
+        <article className="card-lift reveal-up-1 rounded-3xl bg-[#1D4ED8] p-7 text-white shadow-[0_20px_50px_-20px_rgba(29,78,216,0.45)] lg:col-span-7">
           <div>
             <p className="text-sm font-semibold text-blue-200">
               {GRADUATION_INFO.sessionLabel} · Lễ Tốt Nghiệp Cấp Khoa
@@ -45,7 +46,7 @@ export function EventDetailsSection() {
         </article>
 
         {/* Card 2: Sunflower Keepsake & Graduate Info (col-span-5) */}
-        <article className="overflow-hidden rounded-3xl border border-[#F3E2D0] bg-white shadow-sm lg:col-span-5">
+        <article className="card-lift reveal-up-2 overflow-hidden rounded-3xl border border-[#F3E2D0] bg-white shadow-sm lg:col-span-5">
           <div className="relative aspect-4/3 w-full overflow-hidden bg-[#FEF3C7]">
             {!bouquetImgFailed ? (
               <img
@@ -78,7 +79,7 @@ export function EventDetailsSection() {
         </article>
 
         {/* Card 3: Venue & Interactive Directions (col-span-5) */}
-        <article className="flex flex-col justify-between rounded-3xl border border-[#FECDD3] bg-[#FFF1F2] p-7 lg:col-span-5">
+        <article className="card-lift reveal-up-3 rounded-3xl border border-[#FECDD3] bg-[#FFF1F2] p-7 lg:col-span-5">
           <div>
             <p className="text-xs font-bold text-[#E11D48]">
               Địa điểm tổ chức · Quận 5, TP.HCM
@@ -157,7 +158,7 @@ export function EventDetailsSection() {
               href={GRADUATION_INFO.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F43F5E] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#E11D48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F43F5E] px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#E11D48] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E] whitespace-nowrap shrink-0"
             >
               <MapPin className="h-4 w-4" aria-hidden="true" />
               <span>Mở Google Maps</span>
@@ -167,7 +168,7 @@ export function EventDetailsSection() {
         </article>
 
         {/* Card 4: Joyful Ceremony Moments Timeline (col-span-7) */}
-        <article className="rounded-3xl border border-[#F3E2D0] bg-white p-7 shadow-sm lg:col-span-7">
+        <article className="card-lift reveal-up-4 rounded-3xl border border-[#F3E2D0] bg-white p-7 shadow-sm lg:col-span-7">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="text-xl font-extrabold text-[#18181B]">
               Lịch trình chiều tốt nghiệp

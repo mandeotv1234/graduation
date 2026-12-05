@@ -1,11 +1,5 @@
 import { MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Flower2,
-  GraduationCap,
-  MailOpen,
-  PartyPopper,
-  Sparkles,
-} from 'lucide-react';
+import { GraduationCap, MailOpen, PartyPopper, Sparkles } from 'lucide-react';
 import {
   CelebrationOverlay,
   CelebrationOverlayHandle,
@@ -57,12 +51,6 @@ export default function App() {
     musicRef.current?.startPlayback();
     celebrationAudio.playFireworkPop();
     celebrationRef.current?.launchFireworks();
-  }, []);
-
-  const handleTriggerPetals = useCallback(() => {
-    musicRef.current?.startPlayback();
-    celebrationAudio.playPetalChime();
-    celebrationRef.current?.petalShower();
   }, []);
 
   const handleArtworkClick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
@@ -141,7 +129,7 @@ export default function App() {
                 {/* Colorful joyful top ribbon */}
                 <div
                   aria-hidden="true"
-                  className="h-2 w-full bg-linear-to-r from-[#1D4ED8] via-[#F43F5E] via-60% to-[#F59E0B]"
+                  className="h-2 w-full bg-linear-to-r from-[#1D4ED8] via-[#4F46E5] to-[#C99A3B]"
                 />
 
                 <div className="p-6 sm:p-8 lg:p-10">
@@ -149,7 +137,7 @@ export default function App() {
                     {/* Left Column: Warm Personal Invitation Copy */}
                     <div className="flex flex-col justify-between lg:col-span-6">
                       <div>
-                        <p className="font-script text-3xl font-bold text-[#E11D48] sm:text-4xl">
+                        <p className="font-script text-3xl font-semibold italic text-[#E11D48] sm:text-4xl">
                           Trân trọng kính mời
                         </p>
 
@@ -190,27 +178,6 @@ export default function App() {
                             {GRADUATION_INFO.venueRoom}, {GRADUATION_INFO.venueCampus}
                           </span>
                         </div>
-                      </div>
-
-                      {/* Joyful Interactive Effects Buttons */}
-                      <div className="mt-6 flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={handleTriggerFireworks}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap shrink-0"
-                        >
-                          <Sparkles className="h-4 w-4 text-[#FDE047]" aria-hidden="true" />
-                          <span>Bắn pháo hoa ăn mừng</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={handleTriggerPetals}
-                          className="inline-flex items-center gap-2 rounded-full border border-[#FCD34D] bg-[#FEF3C7] px-5 py-2.5 text-sm font-bold text-[#92400E] transition-colors hover:bg-[#FDE68A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] whitespace-nowrap shrink-0"
-                        >
-                          <Flower2 className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
-                          <span>Tung hoa chúc mừng</span>
-                        </button>
                       </div>
                     </div>
 
@@ -310,7 +277,7 @@ export default function App() {
 
           {/* Warm Personal Closing Signature */}
           <footer className="mx-auto max-w-5xl px-6 pt-4 pb-10 text-center">
-            <p className="font-script text-3xl font-bold text-[#1D4ED8] sm:text-4xl">
+            <p className="font-script text-3xl font-semibold italic text-[#1D4ED8] sm:text-4xl">
               Sự hiện diện của {inviteParams.displayGuestLabel} là niềm vui lớn nhất của Mẫn!
             </p>
             <p className="mt-2 text-sm font-semibold text-[#52525B]">

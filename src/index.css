@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-  --font-script: "Dancing Script", cursive;
+  --font-script: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -16,16 +16,21 @@
   h2 {
     text-wrap: balance;
   }
+
+  /* Elegant serif display accents — refined, not a cursive script */
+  .font-script {
+    letter-spacing: -0.01em;
+  }
 }
 
 /* Celebratory sunlit painterly canvas backdrop */
 .festive-backdrop {
   background-color: #fff9f2;
   background-image:
-    radial-gradient(at 8% 12%, rgba(251, 191, 36, 0.22) 0px, transparent 48%),
-    radial-gradient(at 92% 10%, rgba(244, 63, 94, 0.16) 0px, transparent 46%),
-    radial-gradient(at 84% 88%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
-    radial-gradient(at 15% 85%, rgba(52, 211, 153, 0.16) 0px, transparent 48%);
+    radial-gradient(at 8% 12%, rgba(251, 191, 36, 0.16) 0px, transparent 50%),
+    radial-gradient(at 92% 10%, rgba(244, 63, 94, 0.1) 0px, transparent 48%),
+    radial-gradient(at 86% 90%, rgba(29, 78, 216, 0.1) 0px, transparent 52%),
+    radial-gradient(at 14% 88%, rgba(251, 191, 36, 0.1) 0px, transparent 50%);
 }
 
 /* 3D Envelope Stage Transforms (compositor-only) */

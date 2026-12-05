@@ -1,42 +1,9 @@
 import { useState } from 'react';
-import {
-  Calendar,
-  Check,
-  Clock,
-  Copy,
-  ExternalLink,
-  GraduationCap,
-  MapPin,
-} from 'lucide-react';
+import { ExternalLink, GraduationCap, MapPin } from 'lucide-react';
 import { CEREMONY_MOMENTS, GRADUATION_INFO } from '../data/graduationData';
-import { buildGoogleCalendarUrl, generateIcsContent } from '../utils/inviteParams';
 
 export function EventDetailsSection() {
-  const [copiedAddress, setCopiedAddress] = useState(false);
   const [bouquetImgFailed, setBouquetImgFailed] = useState(false);
-
-  const handleCopyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(GRADUATION_INFO.venueFull);
-      setCopiedAddress(true);
-      window.setTimeout(() => setCopiedAddress(false), 2400);
-    } catch {
-      setCopiedAddress(false);
-    }
-  };
-
-  const handleDownloadIcs = () => {
-    const ics = generateIcsContent();
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'le-tot-nghiep-huynh-man-06-12-2026.ics';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <section
@@ -44,7 +11,7 @@ export function EventDetailsSection() {
       className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 md:py-14"
     >
       <div className="text-center">
-        <p className="font-script text-3xl font-bold text-[#E11D48] sm:text-4xl">
+        <p className="font-script text-3xl font-semibold italic text-[#E11D48] sm:text-4xl">
           Hẹn gặp nhau nhé
         </p>
         <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#18181B] sm:text-3xl">
@@ -74,26 +41,6 @@ export function EventDetailsSection() {
               Mong bạn sắp xếp thời gian ghé sớm một chút để tụi mình chụp thật nhiều tấm hình kỷ
               niệm đẹp trước khi buổi lễ chính thức bắt đầu nha!
             </p>
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/15 pt-5">
-            <a
-              href={buildGoogleCalendarUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#FBBF24] px-5 py-2.5 text-sm font-bold text-[#18181B] transition-colors hover:bg-[#FCD34D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0"
-            >
-              <Calendar className="h-4 w-4" aria-hidden="true" />
-              <span>Lưu Google Calendar</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleDownloadIcs}
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap shrink-0"
-            >
-              <Clock className="h-4 w-4" aria-hidden="true" />
-              <span>Tải lịch (.ics)</span>
-            </button>
           </div>
         </article>
 
@@ -216,23 +163,6 @@ export function EventDetailsSection() {
               <span>Mở Google Maps</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <button
-              type="button"
-              onClick={handleCopyAddress}
-              className="inline-flex items-center gap-2 rounded-full border border-[#FDA4AF] bg-white px-4 py-2.5 text-sm font-semibold text-[#9F1239] transition-colors hover:bg-[#FFE4E6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E] whitespace-nowrap shrink-0"
-            >
-              {copiedAddress ? (
-                <>
-                  <Check className="h-4 w-4 text-[#059669]" aria-hidden="true" />
-                  <span>Đã sao chép</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" aria-hidden="true" />
-                  <span>Sao chép địa chỉ</span>
-                </>
-              )}
-            </button>
           </div>
         </article>
 

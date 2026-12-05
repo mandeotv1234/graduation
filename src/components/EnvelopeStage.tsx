@@ -47,7 +47,7 @@ export function EnvelopeStage({
         aria-label="Thiệp mời đang niêm phong"
         className="relative z-10 my-auto flex w-full max-w-2xl flex-col items-center py-6 text-center"
       >
-        <p className="font-script text-3xl font-bold text-[#E11D48] sm:text-4xl">
+        <p className="font-script text-3xl font-semibold italic text-[#E11D48] sm:text-4xl">
           Thiệp Mời Tốt Nghiệp
         </p>
 
